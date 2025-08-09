@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: online_course_platform
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn online_course_platform.wsgi --log-file -

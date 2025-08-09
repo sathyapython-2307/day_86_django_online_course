@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <h2>Sign Up</h2>
+    <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <label>Select Role:</label><br>
+    <input type="radio" name="role" value="student" required> Student
+    <input type="radio" name="role" value="instructor" required> Instructor
+    <br><br>
+    <button type="submit">Sign Up</button>
+</form>
+  </div>
+</div>
+{% endblock %}

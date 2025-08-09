@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{{ user_obj.username }}'s Profile</h2>
+{% if user_obj.studentprofile %}
+  <p><strong>Role:</strong> Student</p>
+  {% if user_obj.studentprofile.avatar %}
+    <img src="{{ user_obj.studentprofile.avatar.url }}" class="img-thumbnail" style="max-width:180px;">
+  {% endif %}
+  <p>{{ user_obj.studentprofile.bio }}</p>
+  <h4>Progress</h4>
+  {% if progresses %}
+    <ul>
+      {% for p in progresses %}
+        <li>{{ p.course_title }} — {{ p.progress_percent }}%</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No progress yet.</p>
+  {% endif %}
+{% elif user_obj.instructorprofile %}
+  <p><strong>Role:</strong> Instructor</p>
+  {% if user_obj.instructorprofile.avatar %}
+    <img src="{{ user_obj.instructorprofile.avatar.url }}" class="img-thumbnail" style="max-width:180px;">
+  {% endif %}
+  <p>{{ user_obj.instructorprofile.bio }}</p>
+{% else %}
+  <p>This user has no profile.</p>
+{% endif %}
+{% if request.user == user_obj %}
+  <a class="btn btn-primary" href="{% url 'courses:edit_profile' %}">Edit Profile</a>
+{% endif %}
+{% endblock %}
